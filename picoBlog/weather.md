@@ -9,6 +9,10 @@ permalink: /weather/
     <div class="col-12 col-md-6 col-lg-3">
       <label for="stationSelect" class="form-label fw-semibold">Station</label>
       <select id="stationSelect" class="form-select"></select>
+
+      <div id="stationLocation" class="form-text mt-2">
+        Location: -
+      </div>
     </div>
     <div class="col-12 col-md-4">
       <label for="granularitySelect" class="form-label fw-semibold">Granularity</label>

@@ -65,16 +65,84 @@ timezoneSelect.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 // ====== Stations ======
 const stationSelect = document.getElementById('stationSelect');
+const stationLocation = document.getElementById('stationLocation');
+
+let stationsData = [];
+
 fetch(`${API_HOST}/stations`)
   .then(res => res.json())
   .then(stations => {
+    stationsData = stations;
+
     let options = '';
+
     stations.forEach(station => {
-      options += `<option value="${station.uuid}">${station.name}</option>`;
+      options += `
+        <option value="${station.uuid}">
+          ${station.name}
+        </option>
+      `;
     });
+
     stationSelect.innerHTML = options;
+
+    updateStationLocation();
   })
   .catch(err => console.error('Error loading stations:', err));
+
+async function updateStationLocation() {
+  const selectedId = stationSelect.value;
+
+  const station = stationsData.find(s => s.uuid === selectedId);
+
+  if (!station) {
+    stationLocation.textContent = 'Location: -';
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${station.lat}&lon=${station.lon}`
+    );
+
+    const data = await response.json();
+
+    const address = data.address || {};
+
+    const city =
+      address.city ||
+      address.town ||
+      address.village ||
+      address.municipality ||
+      '-';
+
+    const province =
+      address.state ||
+      address.county ||
+      '-';
+
+    const country = address.country || '-';
+
+    stationLocation.innerHTML = `
+      <strong>${city}</strong><br>
+      ${province}<br>
+      ${country}<br>
+      <small>
+        ${station.lat}, ${station.lon}, ${station.alt} m
+      </small>
+    `;
+  } catch (err) {
+    console.error(err);
+
+    stationLocation.innerHTML = `
+      <strong>Lat:</strong> ${station.lat}<br>
+      <strong>Lon:</strong> ${station.lon}<br>
+      <strong>Altitude:</strong> ${station.alt} m
+    `;
+  }
+}
+
+stationSelect.addEventListener('change', updateStationLocation);
 
 // ====== Fields by granularity ======
 const fieldsByGranularity = {
