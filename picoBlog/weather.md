@@ -4,6 +4,105 @@ title: Weather
 permalink: /weather/
 ---
 
+<style>
+  .form-control,
+  .form-select {
+    background-color: #1e1e1e;
+    color: #fff;
+    border-color: #444;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    background-color: #1e1e1e;
+    color: #fff;
+    border-color: #6ea8fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+  }
+
+  .form-control::placeholder {
+    color: #888;
+  }
+
+  .form-select option {
+    background-color: #1e1e1e;
+    color: #fff;
+  }
+
+  #stationLocation {
+    color: #aaa !important;
+  }
+
+  /* Choices.js - dark theme */
+  .choices {
+    color: #fff;
+  }
+
+  .choices__inner {
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+    border-radius: 0.375rem !important;
+    min-height: 38px;
+  }
+
+  .choices.is-focused .choices__inner,
+  .choices.is-open .choices__inner {
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+    border-color: #6ea8fe !important;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+  }
+
+  .choices__list--dropdown,
+  .choices__list[aria-expanded] {
+      background-color: #1e1e1e !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+  }
+
+  .choices__list--dropdown .choices__item,
+  .choices__list[aria-expanded] .choices__item {
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+  }
+
+  .choices__list--dropdown .choices__item--selectable.is-highlighted,
+  .choices__list[aria-expanded] .choices__item--selectable.is-highlighted {
+    background-color: #333 !important;
+    color: #fff !important;
+  }
+
+  .choices__list--multiple .choices__item {
+    background-color: #0d6efd !important;
+    border-color: #0d6efd !important;
+    color: #fff !important;
+  }
+
+  .choices__input {
+    background-color: #252525 !important;
+    color: #fff !important;
+    border-bottom: 1px solid #444 !important;
+  }
+
+  .choices__input::placeholder {
+    color: #888 !important;
+  }
+
+  .choices__placeholder {
+    color: #888 !important;
+    opacity: 1 !important;
+  }
+
+  .choices[data-type*="select-one"]::after {
+    border-color: #aaa transparent transparent transparent;
+  }
+
+  .choices[data-type*="select-one"].is-open::after {
+    border-color: transparent transparent #aaa transparent;
+  }
+</style>
+
 <div class="container my-4" style="max-width: 1200px;">
   <div class="row g-2">
     <div class="col-12 col-md-6 col-lg-3">
@@ -53,11 +152,15 @@ permalink: /weather/
   <div id="results" class="row g-3"></div>
 </div>
 
-<footer class="bg-light text-center text-muted py-4 mt-5 border-top">
-  <div class="container">
-    <small>
-      All weather data provided on this website is licensed under
-      <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">CC0 1.0</a>.
-    </small>
-  </div>
-</footer>
+<div class="container text-center mb-4">
+  <small>
+    All weather data provided on this website is licensed under
+    <a
+      href="https://creativecommons.org/publicdomain/zero/1.0/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      CC0 1.0
+    </a>.
+  </small>
+</div>

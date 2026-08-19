@@ -327,20 +327,20 @@ function renderDataWithGranularity(dataArray) {
   }                              
 
   const granColors = {
-    raw: '#fdae61',    // orange
-    hour: '#66c2a5',   // teal
-    day: '#3288bd',    // blue
-    month: '#d53e4f',  // red
-    year: '#9e9ac8'    // purple
+    raw: '#914902',    // orange
+    hour: '#33806e',   // teal
+    day: '#286d97',    // blue
+    month: '#9e2230',  // red
+    year: '#37335e'    // purple
   };
 
   // Light background colors for card
   const cardBgColors = {
-    raw: '#fff3e0',    // light orange
-    hour: '#e0f7f1',   // light teal
-    day: '#e6f0ff',    // light blue
-    month: '#fde0e0',  // light red
-    year: '#d6cfea'    // light purple
+    raw: '#462b00',    // light orange
+    hour: '#0f3b33',   // light teal
+    day: '#1f2223',    // light blue
+    month: '#430404',  // light red
+    year: '#2b2f31'    // light purple
   };
 
   dataArray.forEach(item => {                                             
@@ -349,6 +349,7 @@ function renderDataWithGranularity(dataArray) {
 
     // Assign light background based on granularity
     card.style.backgroundColor = cardBgColors[item._gran] || '#f0f0f0';
+    card.style.color = 'white';
 
     // Label and color for badge
     const granLabel = item._gran === 'raw' ? 'Raw' :
