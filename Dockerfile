@@ -5,7 +5,7 @@ WORKDIR /blog
 
 # Depedencies necessaries for gems
 RUN apk add --no-cache \
-    build-base \
+    build-base git \
     && gem install bundler --no-document
 
 # Copy and install dependencies first for cache
