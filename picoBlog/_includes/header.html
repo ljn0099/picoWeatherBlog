@@ -5,8 +5,8 @@
     {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
     {%- assign page_titles = site.pages | map: 'title' | compact %}
     <a class="site-title" rel="author" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/img/picoWeather.png' | relative_url }}" alt="{{ site.title }}" class="site-logo">
-      <span>{{ site.title | escape }}</span>
+      <img src="{{ '/assets/img/picoWeather.png' | relative_url }}" class="site-logo">
+      <img src="{{ '/assets/img/name.png' | relative_url }}" alt="{{ site.title }}" class="site-name">
     </a>
 
 

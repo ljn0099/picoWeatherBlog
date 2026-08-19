@@ -12,7 +12,17 @@
   gap: 10px;
 }
 
+.site-name {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin-left: 10px;
+  position: relative;
+  top: 5px;
+}
+
 .site-logo {
+  padding-top: 5px;
   height: 40px;
   width: auto;
 }
